@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Улей-7</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#e6f6ff}
+#cv{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:8px;overflow:auto;z-index:5}
+.dark{background:rgba(2,6,14,.82)}
+.card{background:linear-gradient(160deg,rgba(18,38,66,.62),rgba(8,16,32,.62));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(120,210,255,.28);border-radius:22px;padding:14px 20px;box-shadow:0 10px 50px rgba(0,120,255,.25),inset 0 0 30px rgba(80,180,255,.06);max-width:94vw}
+.logo{margin:0;font-size:min(13vh,64px);font-weight:900;letter-spacing:.3em;padding-left:.3em;background:linear-gradient(90deg,#4df,#9ff,#f8f,#4df);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 18px rgba(0,170,255,.75))}
+@keyframes flow{to{background-position:300% 0}}
+.tag{margin:2px 0 8px;font-size:min(3.4vh,14px);letter-spacing:.35em;color:#8fd;opacity:.85;text-transform:uppercase}
+h2{margin:0 0 6px;color:#ffd24a;font-size:22px;text-shadow:0 0 12px rgba(255,170,0,.5)}
+p{margin:4px 0;max-width:620px;font-size:15px;line-height:1.38;color:#c3dcf0}
+button{font:inherit;font-weight:800;color:#03121f;letter-spacing:.04em;background:linear-gradient(180deg,#7ff0ff,#1aa6e8);border:0;border-radius:14px;padding:12px 20px;margin:5px;min-width:130px;box-shadow:0 0 18px rgba(0,190,255,.5),inset 0 1px 0 rgba(255,255,255,.7);position:relative;overflow:hidden;transition:transform .12s}
+button:active{transform:scale(.95)}
+button::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+button.o{background:linear-gradient(180deg,#ffe28a,#ee8a10);box-shadow:0 0 18px rgba(255,160,0,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+button.g{color:#9fd8ff;background:rgba(30,60,100,.55);box-shadow:inset 0 0 0 1px rgba(120,200,255,.35)}
+button.g::after{display:none}
+button:disabled{opacity:.45}
+button small{display:block;font-weight:600;opacity:.75;letter-spacing:0}
+input{font:inherit;font-weight:800;font-size:24px;width:150px;text-align:center;padding:10px;border-radius:14px;border:2px solid rgba(100,220,255,.6);background:rgba(2,10,22,.7);color:#fff;letter-spacing:.35em;padding-left:.7em;outline:none;margin:5px}
+input:focus{box-shadow:0 0 18px rgba(0,200,255,.6)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+#code2{font-size:min(14vh,58px);letter-spacing:.2em;padding-left:.2em;color:#ffd24a;font-weight:900;margin:2px;text-shadow:0 0 22px rgba(255,170,0,.7)}
+#st{min-height:18px;color:#ffb060;font-size:14px;margin-top:2px}
+.slot{display:inline-flex;align-items:center;gap:8px;margin:4px 6px;padding:8px 14px;border-radius:14px;background:rgba(10,24,44,.7);border:1px solid rgba(120,200,255,.3);font-weight:700;font-size:14px}
+.slot i{width:12px;height:12px;border-radius:50%;background:#555;display:inline-block}
+.slot.on i{background:#4f6;box-shadow:0 0 10px #4f6}
+.fl{position:fixed;z-index:4;display:none}
+#craftBtn{left:50%;bottom:10px;transform:translateX(-50%)}
+#exitBtn{left:50%;top:44px;transform:translateX(-50%);min-width:0;padding:3px 12px;margin:0;opacity:.6;font-size:12px}
+#chatBtn{right:10px;bottom:46px;min-width:0;padding:10px 14px;font-size:18px;margin:0}
+#chatPanel{position:fixed;right:10px;bottom:98px;z-index:6;display:none;flex-direction:column;gap:4px}
+#chatPanel button{margin:0;min-width:150px;padding:9px 12px}
+#portrait{position:fixed;inset:0;background:#000;z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;font-size:22px;color:#3cf}
+@media (orientation:portrait){#portrait{display:flex}}
+.seg{display:inline-flex;border-radius:12px;overflow:hidden;border:1px solid rgba(120,200,255,.35);margin:6px}
+.seg button{margin:0;border-radius:0;min-width:80px;padding:9px 12px;background:rgba(20,40,70,.6);color:#9fd8ff;box-shadow:none}
+.seg button.sel{background:linear-gradient(180deg,#7ff0ff,#1aa6e8);color:#03121f}
+.seg button::after{display:none}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="menu" class="ov" style="display:flex">
+  <h1 class="logo">УЛЕЙ-7</h1>
+  <div class="tag">кооператив на двоих</div>
+  <div class="card">
+    <div class="row"><button id="bHost" class="o">⚔ Создать комнату</button></div>
+    <div class="row"><input id="code" type="tel" maxlength="5" placeholder="00000"><button id="bJoin">Войти по коду</button></div>
+    <div class="row"><button id="bTrain" class="g">🎯 Тренировка</button><button id="bSet" class="g" style="min-width:50px">⚙</button></div>
+    <div id="st"></div>
+  </div>
+</div>
+
+<div id="lobby" class="ov">
+  <div class="card">
+    <div class="tag" style="margin:0">код комнаты</div>
+    <div id="code2">-----</div>
+    <div class="row"><button id="bShare" class="g" style="min-width:0;padding:7px 14px">📋 Поделиться кодом</button></div>
+    <div class="row"><span class="slot on" id="sl0"><i></i>АЛЬФА (хост)</span><span class="slot" id="sl1"><i></i><span id="sl1t">БРАВО — ждём…</span></span></div>
+    <p id="lobTxt">Подключение…</p>
+    <div id="hostCtl" class="row" style="display:none">
+      <button id="lvPrev" class="g" style="min-width:50px">◀</button>
+      <span id="lvTxt" style="min-width:150px;font-size:18px;font-weight:700">Уровень 1</span>
+      <button id="lvNext" class="g" style="min-width:50px">▶</button>
+    </div>
+    <div class="row"><button id="bStart" class="o" style="display:none">НАЧАТЬ МИССИЮ</button><button id="bBack" class="g">Назад</button></div>
+  </div>
+</div>
+
+<div id="story" class="ov dark">
+  <div class="card" style="max-width:700px">
+    <h2 id="sTitle"></h2>
+    <p id="sText" style="font-size:17px"></p>
+    <div class="row"><span class="slot" id="rd0"><i></i>АЛЬФА</span><span class="slot" id="rd1"><i></i>БРАВО</span></div>
+    <button id="bStory" class="o">В БОЙ</button>
+  </div>
+</div>
+
+<div id="craft" class="ov dark" style="background:rgba(2,6,14,.7)">
+  <div class="card">
+    <h2>🛠 ФАБРИКА</h2>
+    <p id="cRes"></p>
+    <div class="row">
+      <button id="cBot">Робот-помощник<small>25 ⚙ · до 3 шт</small></button>
+      <button id="cRep" class="g">Ремонт<small>15 ⚙</small></button>
+      <button id="cGun" class="g">Плазменная винтовка<small>60 ⚙ + 3 ◆</small></button>
+      <button id="cSuit" class="o">Костюм Железного<small>120 ⚙ + 8 ◆</small></button>
+    </div>
+    <button id="cClose" class="g">Закрыть</button>
+  </div>
+</div>
+
+<div id="settings" class="ov dark">
+  <div class="card">
+    <h2>⚙ Настройки</h2>
+    <div>Звук</div>
+    <div class="seg" id="segSnd"><button data-v="1">Вкл</button><button data-v="0">Выкл</button></div>
+    <div>Графика</div>
+    <div class="seg" id="segQ"><button data-v="0">Низкая</button><button data-v="1">Средняя</button><button data-v="2">Высокая</button></div>
+    <div><button id="bSetClose">Готово</button></div>
+  </div>
+</div>
+
+<div id="pause" class="ov dark" style="z-index:7">
+  <div class="card"><h2 id="pTitle">Связь потеряна</h2><p id="pText"></p><button id="bPauseExit" class="g">Выйти в меню</button></div>
+</div>
+
+<div id="info" class="ov dark">
+  <div class="card"><h2 id="iTitle"></h2><p id="iText"></p><button id="bInfo">В меню</button></div>
+</div>
+
+<button id="craftBtn" class="fl o">🛠 Крафт</button>
+<button id="exitBtn" class="fl g">✕ меню</button>
+<button id="chatBtn" class="fl g">💬</button>
+<div id="chatPanel"></div>
+<div id="portrait">📱↻<div>Переверните телефон</div></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

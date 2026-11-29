@@ -1,0 +1,6 @@
+{
+  "appId": "com.hive7.game",
+  "appName": "Hive7",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
